@@ -1,70 +1,109 @@
-# Extraction of Digital ECG Signals from Screen Recordings
+<div align="center">
 
-## Project Goal
+# ecg-signal-analyser
 
-The goal of this project was to develop a program that, based on a screenshot from medical software, extracts the ECG signal for each measurement channel.
+**A screenshot of an ECG goes in. Twelve clean signals and a heart rate come out.**
 
-![Example result](/resources/P3_1_debug.jpg)
-## Running the Script
+[![Language](https://img.shields.io/badge/Python-3-3776AB)](https://www.python.org/)
+[![Vision](https://img.shields.io/badge/OpenCV-4-5C3EE8)](https://opencv.org/)
+[![Signals](https://img.shields.io/badge/SciPy-signal-1F6FEB)](https://scipy.org/)
+[![No training](https://img.shields.io/badge/Training-none-1FA27A)](#how-it-works)
 
-To run the script, provide in the terminal the location of the screenshots to process and the folder where the `.csv` files should be saved (if it does not exist, the program will create it). Example command:
+<img src="docs/media/hero.webp" width="100%" alt="A tracer sweeps over a twelve-lead ECG screenshot and redraws every lead as a clean signal, then marks the beats and shows 110 beats per minute">
 
-```bash
-python3 main.py --input_dir ./images --output_dir ./output_csvs
-```
+*All 12 leads of `P6_1.JPG`, traced and read: 110 bpm.*
 
-Remember to install the required dependencies:
+</div>
+
+Medical software often shows an ECG but does not let you export it. This script reads the numbers back **from the pixels**,
+one CSV column per lead, ready for any other tool.
+
+<img src="docs/media/numbers.svg" width="100%" alt="12 leads traced from one screenshot; 1 ms time grid in the CSV, 1 658 ms per lead; 60–110 bpm read from the four example screenshots; 0 training plain image processing, every step can be checked">
+
+<div align="center">
+
+[How it works](#how-it-works) · [Does it work?](#does-it-work) · [Limits](#limits) · [Quick start](#quick-start)
+
+</div>
+
+---
+
+## How it works
+
+<img src="docs/media/how-it-works.svg" width="100%" alt="Screenshot, threshold, find the baselines, follow each trace column by column, resample to one millisecond, measure the heart rate.">
+
+### The hard part: waves that overlap
+
+A tall beat reaches into the row above it. Taking “the pixel nearest to the baseline” would jump to the wrong lead.
+
+<img src="docs/media/tracking.svg" width="100%" alt="Two traces overlap in one column. The tracker looks only 24 pixels above and below its last value and takes the nearest bright pixel, so it stays on its own trace.">
+
+### Who decides what
+
+| Question | Answered by | Because |
+|---|---|---|
+| Where does each lead start? | the rows with the most bright pixels | a trace rests on its baseline most of the time |
+| Which pixel belongs to this lead? | the one nearest to the previous value | a signal cannot jump |
+| How long is a pixel? | 226 px = 200 ms, measured on the screen | the software always draws at the same scale |
+| Which leads give the heart rate? | I, II, V5 and V6, averaged | their peaks are high, and four are safer than one |
+
+---
+
+## Does it work?
+
+| Screenshot | Heart rate |
+|---|---|
+| `P7_1` | 60.6 bpm |
+| `P3_1` | 69.9 bpm |
+| `P5_1` | 90.2 bpm |
+| `P6_1` | 110.2 bpm |
+
+The tracer was written a second time, independently. On all four screenshots both versions agree **to within half a pixel**,
+which is rounding. This is what the program sees, baselines in yellow and signals in purple:
+
+<img src="resources/P6_1_debug.jpg" width="100%" alt="Debug image: detected baselines in yellow and traced signals in purple over the original screenshot">
+
+---
+
+## Limits
+
+- **One screen layout.** It expects 1920×1080 screenshots of one program, with 12 or 14 leads.
+- **Four screenshots.** The heart rates are plausible, but there was no reference to compare them with.
+- **Height is in pixels**, not millivolts.
+- **Not a medical device.** Do not use it for diagnosis.
+
+---
+
+## Quick start
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## How does the Script Works
-1. ### Screenshot Preprocessing
-
-Since the input data is of good quality (no need to remove shadows, transform the image, etc.), only minimal processing is required. The image is converted to grayscale and then thresholded.
-
-2. ### Baseline Detection
-
-Because screenshots from the software are uniformly formatted, fixed frame coordinates are used. First, the script detects whether 12 or 14 signals are present. Then, for each row, the number of white pixels is counted. Rows with the highest counts are considered baselines, and they are sorted from top to bottom to match the order of signal labels. Based on these baselines, the signal value for each one is computed.
-
-3. ### Signal Extraction
-
-For each step, the previous signal value is stored. A maximum step value (i.e., the maximum change allowed between two consecutive samples) is defined. Then, columns that contain at least one white pixel within the ± step range are selected. The pixel whose value is closest to the previous step's value is chosen as the next valid value. This approach accounts for overlapping wave regions (in extreme cases, a signal may be closer to another signal's baseline than its own), so simply picking the pixel nearest to its baseline would lead to mismatches.
-
-4. ### Converting Samples to Milliseconds
-
-Based on a reference image, it was determined that 200 milliseconds correspond to 226 pixels on the screenshot. A grid with 1 ms step is created, and a linear interpolator is used to map the pixel‑based signals onto this grid. Results are rounded to the nearest integer.
-
-5. ### BPM Calculation
-
-BPM (beats per minute) is calculated from leads I, II, V5, and V6. Lead II is the standard for heart rhythm assessment because its main electrical axis is almost perfectly aligned with that lead. However, in some cases the local maxima of lead II are barely above the baseline, so other leads are also considered. This is especially true for V6, a precordial lead that directly faces the lateral wall of the left ventricle – the thickest part of the myocardium, which typically yields high and sharp peaks. Using four leads also improves robustness against noise.
-
-In each selected lead, local maxima at least 15 pixels high and at least 250 pixels apart (≈280 ms, corresponding to a difficult‑to‑achieve heart rate of 214 BPM) are detected. If at least two maxima are found for a lead, the average distance between them is computed to derive BPM. The BPM values from leads where calculation succeeded are then averaged and printed to the console.
-Script Outputs
-
-The script can save a debug preview showing the baseline detection and signal extraction:
-
-https://./P5_1_debug.jpg
-
-The extracted signals are drawn in purple, and the detected baselines in yellow.
-
-The console also outputs the number of detected signals, details about them, and the calculated BPM.
-
-BPM results for the training set images:
 ```bash
-    P3_1.JPG: 69.90
-
-    P5_1.JPG: 90.16
-
-    P6_1.JPG: 110.24
-
-    P7_1.JPG: 60.60
+python3 main.py --input_dir ./images --output_dir ./output_csvs
 ```
 
-![Example result](/resources/P7_1_debug.jpg)
+It writes one CSV per screenshot, one row per millisecond, and prints the heart rate.
 
+<details>
+<summary><b>What is where</b></summary>
+<br>
 
-All results fall within a reasonable range (60–120 BPM), suggesting the correctness of the approach.
+| | |
+|---|---|
+| `main.py` | the whole pipeline |
+| `images/` | four example screenshots, patient data blacked out |
+| `output_csvs/` | what the script makes of them |
+| `resources/` | debug images with the detected baselines and traces |
 
-Signal values at each time step are saved to `.csv` files.
+</details>
+
+---
+
+<div align="center">
+
+**More of my work**<br>
+[drone-control](https://github.com/taliyuh/drone-control) · [semantic-grasp-sort](https://github.com/taliyuh/semantic-grasp-sort) · [moveit-servo-pose-tracking](https://github.com/taliyuh/moveit-servo-pose-tracking) · [tiago-collision-prediction](https://github.com/taliyuh/tiago-collision-prediction) · [swarm-herding-drone](https://github.com/taliyuh/swarm-herding-drone) · [lol-match-predictor](https://github.com/taliyuh/lol-match-predictor)
+
+</div>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="12 leads traced from one screenshot; 1 ms time grid in the CSV, 1 658 ms per lead; 60–110 bpm read from the four example screenshots; 0 training plain image processing, every step can be checked">
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a3acb9"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4285ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e5484d"/></marker><marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1fa27a"/></marker></defs>
+<rect width="1200" height="150" rx="16" fill="#12151b"/>
+<text x="150.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >12 leads</text>
+<text x="150.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >traced from</text>
+<text x="150.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >one screenshot</text>
+<text x="450.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >1 ms</text>
+<text x="450.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >time grid in the CSV,</text>
+<text x="450.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >1 658 ms per lead</text>
+<path d="M300 34V116" stroke="#3a424f" stroke-width="1.5"/>
+<text x="750.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >60–110 bpm</text>
+<text x="750.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >read from the four</text>
+<text x="750.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >example screenshots</text>
+<path d="M600 34V116" stroke="#3a424f" stroke-width="1.5"/>
+<text x="1050.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >0 training</text>
+<text x="1050.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >plain image processing,</text>
+<text x="1050.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >every step can be checked</text>
+<path d="M900 34V116" stroke="#3a424f" stroke-width="1.5"/>
+</svg>

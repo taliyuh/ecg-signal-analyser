@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Screenshot, threshold, find the baselines, follow each trace column by column, resample to one millisecond, measure the heart rate.">
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a3acb9"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4285ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e5484d"/></marker><marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1fa27a"/></marker></defs>
+<rect width="1200" height="220" rx="16" fill="#12151b"/>
+<rect x="30" y="60" width="196" height="130" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="128.0" y="95.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >1</text>
+<text x="128.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Threshold</text>
+<text x="128.0" y="143.0" font-size="15" fill="#a3acb9" text-anchor="middle" >pixels brighter</text>
+<text x="128.0" y="164.0" font-size="15" fill="#a3acb9" text-anchor="middle" >than 40 are trace</text>
+<rect x="266" y="60" width="196" height="130" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="364.0" y="95.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >2</text>
+<text x="364.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Baselines</text>
+<text x="364.0" y="143.0" font-size="15" fill="#a3acb9" text-anchor="middle" >the 12 or 14 rows</text>
+<text x="364.0" y="164.0" font-size="15" fill="#a3acb9" text-anchor="middle" >with the most trace</text>
+<path d="M226 125H262" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="502" y="60" width="196" height="130" rx="12" fill="#18305c" stroke="#4285ff" stroke-width="2"/>
+<text x="600.0" y="95.0" font-size="13" fill="#9cc0ff" text-anchor="middle" font-weight="700" >3</text>
+<text x="600.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Follow</text>
+<text x="600.0" y="143.0" font-size="15" fill="#cfdcf5" text-anchor="middle" >column by column,</text>
+<text x="600.0" y="164.0" font-size="15" fill="#cfdcf5" text-anchor="middle" >at most 24 px a step</text>
+<path d="M462 125H498" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="738" y="60" width="196" height="130" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="836.0" y="95.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >4</text>
+<text x="836.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Rescale</text>
+<text x="836.0" y="143.0" font-size="15" fill="#a3acb9" text-anchor="middle" >226 px = 200 ms</text>
+<text x="836.0" y="164.0" font-size="15" fill="#a3acb9" text-anchor="middle" >→ 1 ms grid</text>
+<path d="M698 125H734" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="974" y="60" width="196" height="130" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="1072.0" y="95.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >5</text>
+<text x="1072.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Peaks</text>
+<text x="1072.0" y="143.0" font-size="15" fill="#a3acb9" text-anchor="middle" >leads I, II, V5, V6</text>
+<text x="1072.0" y="164.0" font-size="15" fill="#a3acb9" text-anchor="middle" >→ heart rate</text>
+<path d="M934 125H970" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<text x="128.0" y="36.0" font-size="15" fill="#a3acb9" text-anchor="middle" >screenshot in</text>
+<text x="1072.0" y="36.0" font-size="15" fill="#a3acb9" text-anchor="middle" >CSV and bpm out</text>
+</svg>
