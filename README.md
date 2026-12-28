@@ -4,52 +4,52 @@
 
 **A screenshot of an ECG goes in. Twelve clean signals and a heart rate come out.**
 
-[![Language](https://img.shields.io/badge/Python-3-3776AB)](https://www.python.org/)
-[![Vision](https://img.shields.io/badge/OpenCV-4-5C3EE8)](https://opencv.org/)
-[![Signals](https://img.shields.io/badge/SciPy-signal-1F6FEB)](https://scipy.org/)
-[![No training](https://img.shields.io/badge/Training-none-1FA27A)](#how-it-works)
+[![Python 3](https://img.shields.io/badge/Python-3-3b6a67?style=flat-square&labelColor=1f2328)](https://www.python.org/)
+[![OpenCV 4](https://img.shields.io/badge/OpenCV-4-3b6a67?style=flat-square&labelColor=1f2328)](https://opencv.org/)
+[![SciPy signal](https://img.shields.io/badge/SciPy-signal-3b6a67?style=flat-square&labelColor=1f2328)](https://scipy.org/)
+[![Training none](https://img.shields.io/badge/Training-none-3b6a67?style=flat-square&labelColor=1f2328)](#how-it-works)
 
-<img src="docs/media/hero.webp" width="100%" alt="A tracer sweeps over a twelve-lead ECG screenshot and redraws every lead as a clean signal, then marks the beats and shows 110 beats per minute">
+[How it works](#how-it-works) · [Results](#results) · [Limits](#limits) · [Quick start](#quick-start)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/hero-dark.webp">
+  <img src="docs/media/hero-light.webp" width="100%" alt="A tracer sweeps over a twelve-lead ECG screenshot and redraws every lead as a clean signal, then marks the beats and shows 110 beats per minute">
+</picture>
+
+<div align="center">
 
 *All 12 leads of `P6_1.JPG`, traced and read: 110 bpm.*
 
 </div>
 
-Medical software often shows an ECG but does not let you export it. This script reads the numbers back **from the pixels**,
-one CSV column per lead, ready for any other tool.
-
-<img src="docs/media/numbers.svg" width="100%" alt="12 leads traced from one screenshot; 1 ms time grid in the CSV, 1 658 ms per lead; 60–110 bpm read from the four example screenshots; 0 training plain image processing, every step can be checked">
-
-<div align="center">
-
-[How it works](#how-it-works) · [Does it work?](#does-it-work) · [Limits](#limits) · [Quick start](#quick-start)
-
-</div>
+Medical software often shows an ECG but does not let you export it. This script reads the numbers back **from the pixels**:
+one CSV column per lead, one row per millisecond, ready for any other tool.
 
 ---
 
 ## How it works
 
-<img src="docs/media/how-it-works.svg" width="100%" alt="Screenshot, threshold, find the baselines, follow each trace column by column, resample to one millisecond, measure the heart rate.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/system-dark.svg">
+  <img src="docs/media/system-light.svg" width="100%" alt="Block diagram. A screenshot is thresholded, the baseline of every lead is found, each trace is followed column by column, and pixels are rescaled to milliseconds. The result is a CSV file. Peaks in leads I, II, V5 and V6 give the heart rate.">
+</picture>
+
+It is plain image processing without any training, so every step can be checked.
 
 ### The hard part: waves that overlap
 
-A tall beat reaches into the row above it. Taking “the pixel nearest to the baseline” would jump to the wrong lead.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/tracking-dark.svg">
+  <img src="docs/media/tracking-light.svg" width="100%" alt="Real pixels of the screenshot P3_1. The wave of lead V4 dips to the baseline of lead V5. In the marked column the pixel nearest to the baseline belongs to V4. The tracker looks only 24 pixels above and below its last value, so it takes the pixel of V5.">
+</picture>
 
-<img src="docs/media/tracking.svg" width="100%" alt="Two traces overlap in one column. The tracker looks only 24 pixels above and below its last value and takes the nearest bright pixel, so it stays on its own trace.">
-
-### Who decides what
-
-| Question | Answered by | Because |
-|---|---|---|
-| Where does each lead start? | the rows with the most bright pixels | a trace rests on its baseline most of the time |
-| Which pixel belongs to this lead? | the one nearest to the previous value | a signal cannot jump |
-| How long is a pixel? | 226 px = 200 ms, measured on the screen | the software always draws at the same scale |
-| Which leads give the heart rate? | I, II, V5 and V6, averaged | their peaks are high, and four are safer than one |
+A tall beat reaches into the row above or below. Taking “the pixel nearest to the baseline” would jump to the wrong lead.
 
 ---
 
-## Does it work?
+## Results
 
 | Screenshot | Heart rate |
 |---|---|
@@ -104,6 +104,6 @@ It writes one CSV per screenshot, one row per millisecond, and prints the heart 
 <div align="center">
 
 **More of my work**<br>
-[drone-control](https://github.com/taliyuh/drone-control) · [semantic-grasp-sort](https://github.com/taliyuh/semantic-grasp-sort) · [moveit-servo-pose-tracking](https://github.com/taliyuh/moveit-servo-pose-tracking) · [tiago-collision-prediction](https://github.com/taliyuh/tiago-collision-prediction) · [swarm-herding-drone](https://github.com/taliyuh/swarm-herding-drone) · [lol-match-predictor](https://github.com/taliyuh/lol-match-predictor)
+[drone-control](https://github.com/taliyuh/drone-control) · [precise-manipulation](https://github.com/taliyuh/precise-manipulation) · [semantic-grasp-sort](https://github.com/taliyuh/semantic-grasp-sort) · [moveit-servo-pose-tracking](https://github.com/taliyuh/moveit-servo-pose-tracking) · [tiago-collision-prediction](https://github.com/taliyuh/tiago-collision-prediction) · [swarm-herding-drone](https://github.com/taliyuh/swarm-herding-drone) · [lol-match-predictor](https://github.com/taliyuh/lol-match-predictor)
 
 </div>
