@@ -19,7 +19,7 @@ def preprocess_image(path):
     img = cv2.imread(path)
     if img is None:
         raise FileNotFoundError(f"no such file: {path}")
-    # convert to grayscale
+    # convert to greyscale
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     
     # threshold non adaptive since only screenshots
@@ -41,7 +41,7 @@ def extract_waveform(full_binary, global_baseline, left, right):
     for x_local in range(w):
         global_x = left + x_local
         
-        # vertical window centered on previous timestamps value
+        # vertical window centred on previous timestamps value
         scan_top = max(0, last_known_global_y - search_radius)
         scan_bottom = min(full_binary.shape[0], last_known_global_y + search_radius)
         
@@ -61,7 +61,7 @@ def extract_waveform(full_binary, global_baseline, left, right):
             # compute signal value
             raw_signal[x_local] = global_baseline - target_global_y
         else:
-            # fallback to previous sample and pull tracking y gently back toward the baseline if trace drops out
+            # fallback to previous sample and pull tracking y gently back towards the baseline if trace drops out
             raw_signal[x_local] = raw_signal[x_local-1] if x_local > 0 else 0
             last_known_global_y = int(0.95 * last_known_global_y + 0.05 * global_baseline)
             
